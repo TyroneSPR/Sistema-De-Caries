@@ -1,11 +1,28 @@
-import torch
-import torch.nn as nn
-import numpy as np
-import cv2
+from __future__ import annotations
+
 import base64
 import logging
 
+import numpy as np
+import cv2
+
 logger = logging.getLogger(__name__)
+
+try:
+    import torch
+    import torch.nn as nn
+    TORCH_AVAILABLE = True
+except ImportError:
+    torch = None
+    TORCH_AVAILABLE = False
+
+    class _Module:
+        pass
+
+    class _NN:
+        Module = _Module
+
+    nn = _NN()
 
 class YOLOActivationsHook:
     """
@@ -29,6 +46,10 @@ def find_yolo_target_layer(model) -> nn.Module:
     Robustly traverses a PyTorch model to locate a deep convolutional or neck layer
     suitable for feature map extraction.
     """
+    if not TORCH_AVAILABLE:
+        logger.warning("PyTorch is not installed. Real XAI layers are unavailable.")
+        return None
+
     # Try to hook into layer 22 (neck output in YOLOv11/v8)
     for name, module in model.model.named_modules():
         if "model.22" in name:
@@ -53,6 +74,9 @@ def compute_eigencam_map(activations: torch.Tensor) -> np.ndarray:
     """
     Computes EigenCAM normalized 2D map from activation maps using PCA (SVD).
     """
+    if not TORCH_AVAILABLE:
+        raise RuntimeError("PyTorch is required to compute real EigenCAM maps.")
+
     # activations shape: (1, C, H, W)
     act = activations[0].cpu()
     C, H, W = act.shape

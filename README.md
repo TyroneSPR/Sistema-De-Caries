@@ -144,4 +144,10 @@ Pasos:
 3. Render detectara `render.yaml` y construira usando Docker.
 4. Al terminar, abre la URL `.onrender.com` del servicio.
 
-Nota: si no existe `backend/best.pt` ni la variable `DENTAL_MODEL_PATH`, el backend iniciara en modo simulado/demo.
+Nota: el despliegue en Render esta preparado para iniciar en modo simulado/demo por defecto. Esto permite publicar y probar la pagina completa sin subir pesos pesados de IA.
+
+Para activar diagnostico real con YOLO en produccion se necesita:
+
+1. Agregar o montar el archivo de pesos del modelo (`best.pt`) y configurar `DENTAL_MODEL_PATH` si no esta en `backend/best.pt`.
+2. Instalar las dependencias ML de `backend/requirements-ml.txt` en lugar de solo `backend/requirements.txt`.
+3. Usar una instancia de Render con memoria suficiente para cargar PyTorch/Ultralytics.
