@@ -1,0 +1,20 @@
+# YOLOv11 Dental Pathology Dataset Configuration
+# Configured for Tufts & Dental Cavity Kaggle Datasets formatted in YOLO structure
+
+# Root path for datasets (Update to match your local dataset absolute path if needed)
+path: ./dental_dataset 
+
+# Sub-paths for train/val images relative to the root path
+train: images/train
+val: images/val
+test: images/test # Optional split
+
+# Number of classes
+nc: 4
+
+# Class names mapping
+names:
+  0: Caries_Incipiente
+  1: Caries_Profunda
+  2: Tratamiento_Conducto_Previo
+  3: Pérdida_Ósea
