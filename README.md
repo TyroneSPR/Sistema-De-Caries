@@ -129,7 +129,7 @@ Si deseas reentrenar o preparar datos para el modelo en la carpeta [ml](file:///
 
 ## Despliegue en Render
 
-El repositorio incluye `Dockerfile` y `render.yaml` para desplegar la aplicacion como un unico **Web Service** en Render:
+El repositorio incluye `Dockerfile` y `render.yaml` para desplegar la aplicación como un único **Web Service** en Render:
 
 * El contenedor construye el frontend React/Vite.
 * Copia el build generado a `frontend/dist`.
@@ -141,13 +141,22 @@ Pasos:
 
 1. Conecta este repositorio de GitHub en Render.
 2. Crea un nuevo servicio usando Blueprint o Web Service.
-3. Render detectara `render.yaml` y construira usando Docker.
+3. Render detectará `render.yaml` y construirá usando Docker.
 4. Al terminar, abre la URL `.onrender.com` del servicio.
 
-Nota: el despliegue en Render esta preparado para iniciar en modo simulado/demo por defecto. Esto permite publicar y probar la pagina completa sin subir pesos pesados de IA.
+### Acceso demo
 
-Para activar diagnostico real con YOLO en produccion se necesita:
+La aplicación incluye una pantalla de acceso local para demostración:
 
-1. Agregar o montar el archivo de pesos del modelo (`best.pt`) y configurar `DENTAL_MODEL_PATH` si no esta en `backend/best.pt`.
+* Odontólogo: `dr.garcia@clinica.com` / `dental123`
+* Administrador: `admin@clinica.com` / `admin123`
+
+También se puede entrar directamente desde los botones de acceso rápido.
+
+Nota: el despliegue en Render está preparado para iniciar en modo simulado/demo por defecto. Esto permite publicar y probar la página completa sin subir pesos pesados de IA.
+
+Para activar diagnóstico real con YOLO en producción se necesita:
+
+1. Agregar o montar el archivo de pesos del modelo (`best.pt`) y configurar `DENTAL_MODEL_PATH` si no está en `backend/best.pt`.
 2. Instalar las dependencias ML de `backend/requirements-ml.txt` en lugar de solo `backend/requirements.txt`.
 3. Usar una instancia de Render con memoria suficiente para cargar PyTorch/Ultralytics.
